@@ -1,0 +1,13 @@
+:root { --bg:#0d1424; --card:#1b2130; --line:#2b3446; --green:#10b981; --blue:#3b82f6; }
+body { background:var(--bg); font-family:Inter, system-ui, sans-serif; font-variant-numeric:tabular-nums; }
+.sidebar { background:#111a2e; border-right:1px solid var(--line); }
+.brand { font-size:1.4rem; font-weight:700; color:var(--green); }
+.nav-link { color:#aab4c8; border-radius:.5rem; transition:background .15s, color .15s; }
+.nav-link:hover { background:var(--card); color:#fff; }
+.nav-link.active { background:rgba(16,185,129,.14); color:var(--green); }
+.topbar { display:flex; align-items:center; gap:1rem; min-height:64px; padding:0 1.5rem; border-bottom:1px solid var(--line); }
+.panel { background:var(--card); border-radius:.9rem; padding:1.5rem; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+@media (min-width:992px) {
+  .sidebar { position:fixed; inset:0 auto 0 0; width:260px; overflow-y:auto; }
+  .content { margin-left:260px; }
+}
