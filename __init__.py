@@ -15,10 +15,10 @@ csrf = CSRFProtect()
 
 def create_app(config_class=Config):
     """Application factory: builds and returns a configured Flask app."""
-    app = Flask(__name__, instance_relative_config=True)
-        # Vercel's project folder is read-only; only /tmp is writable
+    # Vercel's project folder is read-only; only /tmp is writable
     instance_path = "/tmp/instance" if os.environ.get("VERCEL") else None
     app = Flask(__name__, instance_path=instance_path, instance_relative_config=True)
+    app.config.from_object(config_class)
     if not app.config["SECRET_KEY"]:
         raise RuntimeError("SECRET_KEY is missing. Create your .env file first.")
     os.makedirs(app.instance_path, exist_ok=True)
